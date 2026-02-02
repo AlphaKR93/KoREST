@@ -1,0 +1,45 @@
+[project]
+name = "korest"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi>=0.120.0",
+    "httpx>=0.28.1",
+    "orjson>=3.11.4",
+    "protobuf>=6.33.1",
+    "korest-models",
+]
+
+[dependency-groups]
+build = [
+    "python-minifier>=3.1.0",
+]
+dev = [
+    "basedpyright>=1.33.0",
+    "fastapi[standard-no-fastapi-cloud-cli]>=0.120.0",
+    "pydevd-pycharm>=253.28086.55",
+    "ruff>=0.14.5",
+    "ty>=0.0.1a26",
+]
+
+[tool.uv.sources]
+korest-models = { workspace = true }
+protox = { path = "protox" }
+
+[tool.uv.workspace]
+members = ["models"]
+
+[tool.pyright]
+reportAny = false
+reportExplicitAny = false
+reportMissingTypeStubs = false
+reportUnknownMemberType = false
+reportRedeclaration = false
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+ignore = [
+    "E401"
+]

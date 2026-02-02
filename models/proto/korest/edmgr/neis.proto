@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+package korest.edmgr.neis;
+
+import "alpha93/protox/descriptor.proto";
+import "korest/edmgr/edmgr.proto";
+
+message Institution {
+  string name = 1;
+  optional string name_en = 2;
+  fixed32 code = 3;
+  Type/*(byte)*/ type = 4;
+  // 상세 기관 유형. [Type.SPECIAL], [Type.OTHERS] 또는 [Type.VARIOUS]인 경우에만 사용됨.
+  optional string type_detail = 5;
+  // 광역자치단체명.
+  string rlg_name = 6;
+  Office affiliated_office = 7;
+  // 관할 기관명.
+  string jurisdiction_name = 8;
+  FoundationType foundation_type = 9;
+  optional HighSchoolType/*(byte) (2 bits)*/ type_high_school = 10;
+  optional SpecialPurposeType/*(octet)*/ type_special_purpose = 11;
+  // 여학교 여부. (남녀공학이면 null)
+  optional bool is_girls_school = 12;
+  // 전기 여부. (전후기면 null)
+  optional bool is_early_entrance = 13;
+  // 야간 여부. (주야간이면 null)
+  optional bool is_night_time = 14;
+  // 전문게 고등학교 여부. [Type.HIGH]인 경우에만 사용됨.
+  optional bool is_vocational_high_school = 15;
+  // 산업체 특별 학급 운영 여부.
+  optional bool has_industrial_special_class = 16;
+  string contact = 17;
+  string fax = 18;
+  string website = 19;
+  string address = 20;
+  string address_detail = 21;
+  fixed32 post_number = 22;
+  string foundation_date = 23;
+  string anniversary_date = 24;
+  string last_update = 25;
+
+  enum Type {
+    DAYCARE = 0 [(alpha93.protox.descriptor.value_string) = "어린이집"];
+    KINDERGARTEN = 1 [(alpha93.protox.descriptor.value_string) = "유치원"];
+    ELEMENTARY = 2 [(alpha93.protox.descriptor.value_string) = "초등학교"];
+    MIDDLE = 3 [(alpha93.protox.descriptor.value_string) = "중학교"];
+    HIGH = 4 [(alpha93.protox.descriptor.value_string) = "고등학교"];
+    SPECIAL = 5 [(alpha93.protox.descriptor.value_string) = "특수학교"];
+    OTHERS = 6 [(alpha93.protox.descriptor.value_string) = "그외학교"];
+    VARIOUS = 7 [(alpha93.protox.descriptor.value_string) = "각종학교"];
+  }
+
+  enum FoundationType {
+    NATIONAL = 0 [(alpha93.protox.descriptor.value_string) = "국립"];
+    PUBLIC = 1 [(alpha93.protox.descriptor.value_string) = "공립"];
+    PROPRIETARY = 2 [(alpha93.protox.descriptor.value_string) = "사립"];
+    OVERSEAS = 3 [(alpha93.protox.descriptor.value_string) = "국외"];
+    OTHER = 4 [(alpha93.protox.descriptor.value_string) = "기타"];
+  }
+
+  enum HighSchoolType {
+    GENERAL = 0 [(alpha93.protox.descriptor.value_string) = "일반고"];
+    AUTONOMY = 1 [(alpha93.protox.descriptor.value_string) = "자율고"];
+    SPECIAL_PURPOSE = 2 [(alpha93.protox.descriptor.value_string) = "특목고"];
+    SPECIALIZED = 3 [(alpha93.protox.descriptor.value_string) = "특성화고"];
+  }
+
+  enum SpecialPurposeType {
+    SCIENCE = 0 [(alpha93.protox.descriptor.value_string) = "과학계열"];
+    FOREIGN = 1 [(alpha93.protox.descriptor.value_string) = "외국어계열"];
+    INTERNATIONAL = 2 [(alpha93.protox.descriptor.value_string) = "국제계열"];
+    ARTS = 3 [(alpha93.protox.descriptor.value_string) = "예술계열"];
+    SPORTS = 4 [(alpha93.protox.descriptor.value_string) = "체육계열"];
+    INDUSTRIAL = 5 [(alpha93.protox.descriptor.value_string) = "산업수요 맞춤형 고등학교"];
+  }
+}
+
+message GradeClass {
+  int32/*(octet)*/ index = 1;
+  int32/*(octet)*/ grade = 2;
+  Department department = 3;
+
+  message Department {
+    string name = 1;
+    Affiliation affiliation = 2;
+
+    message Affiliation {
+      string name = 1;
+    }
+  }
+}
+
+message InstitutionSearchResponse {
+  repeated Institution institutions = 1;
+}
+
+message ListClassesResponse {
+  map<int32/* short */, Classes> classes_map = 1;
+
+  message Classes {
+    repeated GradeClass classes = 1;
+  }
+}

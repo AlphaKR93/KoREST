@@ -1,0 +1,14 @@
+# Basic dotfiles/dotdirs
+.idea/
+.zed/
+.editorconfig
+.*ignore
+
+# Protobuf files
+proto/
+*.pyi
+py.typed
+
+# Ignore uv files, use requirements.txt instead
+/pyproject.toml
+/uv.lock

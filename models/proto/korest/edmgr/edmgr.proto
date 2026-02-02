@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package korest.edmgr;
+
+import "alpha93/protox/descriptor.proto";
+
+enum Office {
+  UNKNOWN = 0;
+  reserved 1;
+  B10 = 2 [(alpha93.protox.descriptor.value_string) = "서울특별시교육청"];
+  C10 = 3 [(alpha93.protox.descriptor.value_string) = "부산광역시교육청"];
+  D10 = 4 [(alpha93.protox.descriptor.value_string) = "대구광역시교육청"];
+  E10 = 5 [(alpha93.protox.descriptor.value_string) = "인천광역시교육청"];
+  F10 = 6 [(alpha93.protox.descriptor.value_string) = "광주광역시교육청"];
+  G10 = 7 [(alpha93.protox.descriptor.value_string) = "대전광역시교육청"];
+  H10 = 8 [(alpha93.protox.descriptor.value_string) = "울산광역시교육청"];
+  I10 = 9 [(alpha93.protox.descriptor.value_string) = "세종특별자치시교육청"];
+
+  J10 = 10 [(alpha93.protox.descriptor.value_string) = "경기도교육청"];
+  K10 = 11 [(alpha93.protox.descriptor.value_string) = "강원도교육청"];
+  reserved 12;
+  M10 = 13 [(alpha93.protox.descriptor.value_string) = "충청북도교육청"];
+  N10 = 14 [(alpha93.protox.descriptor.value_string) = "충청남도교육청"];
+  reserved 15;
+  P10 = 16 [(alpha93.protox.descriptor.value_string) = "전라북도교육청"];
+  Q10 = 17 [(alpha93.protox.descriptor.value_string) = "전라남도교육청"];
+  R10 = 18 [(alpha93.protox.descriptor.value_string) = "경상북도교육청"];
+  S10 = 19 [(alpha93.protox.descriptor.value_string) = "경상남도교육청"];
+  T10 = 20 [(alpha93.protox.descriptor.value_string) = "제주특별자치도교육청"];
+  reserved 21;
+
+  V10 = 22 [(alpha93.protox.descriptor.value_string) = "재외한국학교교육청"];
+  reserved 23 to 26;
+}

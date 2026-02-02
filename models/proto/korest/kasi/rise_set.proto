@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package korest.kasi;
+
+message LatLng {
+  float latitude = 1;
+  float longitude = 2;
+}
+
+message RiseSetInfoResponse {
+  String date = 1;
+  String region_name = 2;
+  LatLng lat_lng = 3;
+  RiseSetInfo sun = 4;
+  RiseSetInfo moon = 5;
+
+  message RiseSetInfo {
+    String rise = 1;
+    String transit = 2;
+    String set = 3;
+  }
+
+  message Twilights {
+    Twilight civil = 1;
+    Twilight marine = 2;
+    Twilight astronomy = 3;
+
+    message Twilight {
+      String day = 1;
+      String night = 2;
+    }
+  }
+}
